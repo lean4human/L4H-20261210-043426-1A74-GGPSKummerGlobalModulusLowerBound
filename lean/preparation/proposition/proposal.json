@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\alpha,\\beta$ be positive real numbers",
+      "id": "positive-real-parameters",
+      "lean_fragment": "∀ α β : ℝ, 0 < α → 0 < β",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\alpha-\\beta\\notin\\{0,-1,-2,\\ldots\\}$",
+      "id": "admissible-second-parameter",
+      "lean_fragment": "∀ n : ℕ, α - β ≠ -(n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the defining Kummer series with real parameters $a,b$.\n\n$$\nM(a,b,z)={}_1F_1(a;b;z)=\\sum_{n=0}^{\\infty}\\frac{(a)_n}{(b)_n\\,n!}\\,z^n,\n\\qquad b\\notin\\{0,-1,-2,\\ldots\\}.\n$$\n\nHere $(a)_0=1$ and $(a)_n=a(a+1)\\cdots(a+n-1)$ for $n\\ge1$. The value at the real argument $\\operatorname{Re}z$ is real and is compared directly with the complex modulus on the left.",
+      "id": "kummer-series-and-real-value",
+      "lean_fragment": "noncomputable def GGPSKummerModulus.coeff (a b : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval a / ((ascPochhammer ℝ n).eval b * (n.factorial : ℝ))\n\nnoncomputable def GGPSKummerModulus.realKummer (a b x : ℝ) : ℝ :=\n  ∑' n : ℕ, GGPSKummerModulus.coeff a b n * x ^ n\n\nnoncomputable def GGPSKummerModulus.complexKummer (a b : ℝ) (z : ℂ) : ℂ :=\n  ∑' n : ℕ, (GGPSKummerModulus.coeff a b n : ℂ) * z ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\left|M(\\alpha,\\alpha-\\beta,z)\\right|\\ \\ge\\ M(\\alpha,\\alpha-\\beta,\\operatorname{Re}z)\n\\qquad\\text{for every }z\\in\\mathbb{C}\n$$\nfor every such pair $(\\alpha,\\beta)$?",
+      "id": "global-modulus-inequality",
+      "lean_fragment": "∀ z : ℂ, GGPSKummerModulus.realKummer α (α - β) z.re ≤\n      ‖GGPSKummerModulus.complexKummer α (α - β) z‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-caa73683c06986a1fe301b92da2503a7d9bb3a9c",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records the full universal inequality and its admissible domain. The fixed TrureTuring theorem supplies a counterexample to that proposition.",
+      "credit": "Roberto Garrappa, Stefan Gerhold, Marina Popolizio and Thomas Simon posed the question and reported a positive subrange in Remark 6. TrureTuring supplied the separately cited refutation.",
+      "motivation": "The question tests whether the real-axis value of a Kummer function bounds its complex modulus along every vertical line for every admissible positive parameter pair.",
+      "statement": "Let $\\alpha,\\beta$ be positive real numbers such that $\\alpha-\\beta\\notin\\{0,-1,-2,\\ldots\\}$.\nDoes Kummer’s confluent hypergeometric function satisfy\n$$\n\\left|M(\\alpha,\\alpha-\\beta,z)\\right|\\ \\ge\\ M(\\alpha,\\alpha-\\beta,\\operatorname{Re}z)\n\\qquad\\text{for every }z\\in\\mathbb{C}\n$$\nfor every such pair $(\\alpha,\\beta)$?",
+      "title": "Garrappa–Gerhold–Popolizio–Simon’s Question on a Global Modulus Lower Bound for Kummer’s Function"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题记录全称不等式及其定义域。固定版本的 TrureTuring 声明给出反例，否证该命题。",
+      "credit": "Garrappa、Gerhold、Popolizio 与 Simon 在注记 6 提出此问，并报告了成立的部分参数范围。反例由另行引用的 TrureTuring 提供。",
+      "motivation": "本题考察对每组允许的正参数，Kummer 函数在竖线与实轴交点的取值能否作为这条竖线上复数模的下界。",
+      "statement": "设 $\\alpha,\\beta$ 为正实数，且 $\\alpha-\\beta\\notin\\{0,-1,-2,\\ldots\\}$。\n问下列 Kummer 合流超几何函数的不等式是否对每一组这样的 $(\\alpha,\\beta)$ 和每个 $z\\in\\mathbb{C}$ 都成立。\n$$\n\\left|M(\\alpha,\\alpha-\\beta,z)\\right|\\ \\ge\\ M(\\alpha,\\alpha-\\beta,\\operatorname{Re}z).\n$$",
+      "title": "Garrappa、Gerhold、Popolizio 与 Simon 关于 Kummer 合流超几何函数全局模下界的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-043426-1A74-GGPSKummerGlobalModulusLowerBound",
+  "review_scope": {
+    "boundary_cases": "The positivity conditions are strict. The pole exclusion includes zero and every negative integer. The complex quantifier includes z = 0 and every real z.",
+    "correspondence": {
+      "conclusion": "For every complex z the real Kummer value at z.re is at most the norm of the complex Kummer value at z.",
+      "correspondence": "The same real series coefficient appears in both Kummer definitions. The target tests the paper’s inequality using z.re, the signed real value and the complex norm.",
+      "definitions": "Remark 2(a) identifies M as the Kummer confluent hypergeometric function. The frozen manuscript supplies its ordinary defining series. Mathlib rising factorials, natural factorials and infinite sums implement it.",
+      "hypotheses": "Both α and β are strictly positive reals and α − β lies outside the nonpositive integers, as required for the ordinary defining series.",
+      "reviewer": "site-review-1iu_U8awiVUzjdDV2EaPgeQzr_OEvi2gW8d29k6818Y",
+      "scope": "The frozen target is the full universal question. Remark 6 reports a positive subrange and the separately credited TrureTuring result refutes the full assertion.",
+      "source_statement": "The question in arXiv:2410.11852v4, §2, Remark 6, equation (2.4) and the final sentence asks for the modulus lower bound on the whole complex plane for every admissible pair of positive parameters."
+    },
+    "dependencies": "Target.lean imports Mathlib and builds the coefficient and both Kummer series directly. The separate solution pins and imports the TrureTuring result.",
+    "domains": "The original parameters and the second-parameter difference are real. The summation index is natural, the test variable is complex and its real part is used as a real input.",
+    "nonvacuity": "For α = 2 and β = 1 the second parameter is 1 and all complex test points are in scope. At z = 0 both sides equal one.",
+    "preparer": "site-publication-caa73683c06986a1fe301b92da2503a7d9bb3a9c",
+    "reviewer": "site-review-1iu_U8awiVUzjdDV2EaPgeQzr_OEvi2gW8d29k6818Y",
+    "source_sha256": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065",
+    "target_digest": "353174f1e39cfb4c7d52b1aeab44ae700a27f7bd4f5355bab3315c4e83749df4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roberto Garrappa",
+      "Stefan Gerhold",
+      "Marina Popolizio",
+      "Thomas Simon"
+    ],
+    "locator": "arXiv:2410.11852v4, §2, printed p. 6 (PDF p. 6), Remark 6, equation (2.4) and the final sentence. Remark 2(a), p. 3, identifies M.",
+    "path": "README.md",
+    "prior_credit": "Garrappa, Gerhold, Popolizio and Simon report that (2.4) holds globally for α > 1 ≥ β > 0 in Remark 6. The separately cited TrureTuring theorem refutes the unrestricted claim.",
+    "revision": "caa73683c06986a1fe301b92da2503a7d9bb3a9c",
+    "sha256": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065"
+  },
+  "source_digest": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065",
+  "sources": {
+    "README.md": {
+      "sha256": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The coefficient of degree n in the Kummer series. -/\nnoncomputable def GGPSKummerModulus.coeff (a b : ℝ) (n : ℕ) : ℝ :=\n  (ascPochhammer ℝ n).eval a / ((ascPochhammer ℝ n).eval b * (n.factorial : ℝ))\n\nnoncomputable def GGPSKummerModulus.realKummer (a b x : ℝ) : ℝ :=\n  ∑' n : ℕ, GGPSKummerModulus.coeff a b n * x ^ n\n\nnoncomputable def GGPSKummerModulus.complexKummer (a b : ℝ) (z : ℂ) : ℂ :=\n  ∑' n : ℕ, (GGPSKummerModulus.coeff a b n : ℂ) * z ^ n\n\n/-- Garrappa, Gerhold, Popolizio and Simon, Remark 6, inequality (2.4). -/\ndef wishpool_target_prop : Prop :=\n  ∀ α β : ℝ, 0 < α → 0 < β → (∀ n : ℕ, α - β ≠ -(n : ℝ)) →\n    ∀ z : ℂ, GGPSKummerModulus.realKummer α (α - β) z.re ≤\n      ‖GGPSKummerModulus.complexKummer α (α - β) z‖\n",
+    "state": "preparing",
+    "target_digest": "353174f1e39cfb4c7d52b1aeab44ae700a27f7bd4f5355bab3315c4e83749df4"
+  },
+  "target_id": "proposition"
+}
