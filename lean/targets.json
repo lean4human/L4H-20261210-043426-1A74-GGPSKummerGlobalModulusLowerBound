@@ -24,6 +24,30 @@
           "value": "本题考察在所有允许的正参数下，Kummer 函数在每条竖线上的模能否统一以该竖线与实轴交点处的函数值为下界。"
         }
       },
+      "review": {
+        "boundary_cases": "The positivity conditions are strict. The pole exclusion includes zero and every negative integer. The complex quantifier includes z = 0 and every real z.",
+        "correspondence": {
+          "conclusion": "For every complex z the real Kummer value at z.re is at most the norm of the complex Kummer value at z.",
+          "correspondence": "The same real series coefficient appears in both Kummer definitions. The target tests the paper’s inequality using z.re, the signed real value and the complex norm.",
+          "definitions": "Remark 2(a) identifies M as the Kummer confluent hypergeometric function. The frozen manuscript supplies its ordinary defining series. Mathlib rising factorials, natural factorials and infinite sums implement it.",
+          "hypotheses": "Both α and β are strictly positive reals and α − β lies outside the nonpositive integers, as required for the ordinary defining series.",
+          "reviewer": "site-review-1iu_U8awiVUzjdDV2EaPgeQzr_OEvi2gW8d29k6818Y",
+          "scope": "The frozen target is the full universal question. Remark 6 reports a positive subrange and the separately credited TrureTuring result refutes the full assertion.",
+          "source_statement": "The question in arXiv:2410.11852v4, §2, Remark 6, equation (2.4) and the final sentence asks for the modulus lower bound on the whole complex plane for every admissible pair of positive parameters."
+        },
+        "dependencies": "Target.lean imports Mathlib and builds the coefficient and both Kummer series directly. The separate solution pins and imports the TrureTuring result.",
+        "domains": "The original parameters and the second-parameter difference are real. The summation index is natural, the test variable is complex and its real part is used as a real input.",
+        "evidence": {
+          "audit_sha256": "f3544b8072c76408e65d91b7ae148bfc9b80f892332d82ecf329817095c6f86d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7ac375acce590158797468b09bf2b9c613a920282acf5a639aafd3ee669add7f"
+        },
+        "nonvacuity": "For α = 2 and β = 1 the second parameter is 1 and all complex test points are in scope. At z = 0 both sides equal one.",
+        "preparer": "site-publication-caa73683c06986a1fe301b92da2503a7d9bb3a9c",
+        "reviewer": "site-review-1iu_U8awiVUzjdDV2EaPgeQzr_OEvi2gW8d29k6818Y",
+        "source_sha256": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065",
+        "target_digest": "353174f1e39cfb4c7d52b1aeab44ae700a27f7bd4f5355bab3315c4e83749df4"
+      },
       "source": {
         "authors": [
           "Roberto Garrappa",
@@ -37,7 +61,7 @@
         "revision": "caa73683c06986a1fe301b92da2503a7d9bb3a9c",
         "sha256": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "353174f1e39cfb4c7d52b1aeab44ae700a27f7bd4f5355bab3315c4e83749df4"
     }
   }
