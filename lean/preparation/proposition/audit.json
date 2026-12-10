@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict real inequalities exclude α = 0 and β = 0. The boundary β = 1 is allowed whenever the second parameter is admissible.",
+      "clause": "positive-real-parameters",
+      "conclusion": "Each admissible positive pair must satisfy the pointwise modulus inequality for every complex argument.",
+      "definitions": "The source variables α and β are real and enter M through its first parameter α and its second parameter α − β.",
+      "dependencies": "The parameter quantifier uses Mathlib real order and subtraction. It adds no auxiliary existence or regularity assumptions.",
+      "hypotheses": "The Lean implications 0 < α and 0 < β preserve both strict positivity conditions from Remark 6.",
+      "nonvacuity": "The positive pair α = 2 and β = 1 is admissible, with second parameter equal to 1.",
+      "quantifiers": "Remark 6 asks about every pair of positive real parameters. The two real binders and their strict positivity hypotheses implement this quantifier.",
+      "scope_and_credit": "The four paper authors pose the universal question. Their reported range α > 1 ≥ β > 0 sits inside the quantified domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case n = 0 excludes α = β. Negative noninteger second parameters remain in the domain.",
+      "clause": "admissible-second-parameter",
+      "conclusion": "The pointwise conclusion applies after the second parameter passes the ordinary Kummer series domain condition.",
+      "definitions": "The source series denominator contains the rising factorial of the second parameter b, with b instantiated as α − β.",
+      "dependencies": "Natural-number casts into the reals and the Pochhammer product identify every denominator pole in the ordinary series.",
+      "hypotheses": "For real b, the condition b ≠ −n for every natural n is exactly the frozen manuscript exclusion of all nonpositive integers.",
+      "nonvacuity": "The positive pair α = 1/2 and β = 2 has b = −3/2, so the exclusions still permit this negative second parameter.",
+      "quantifiers": "The natural-number quantifier checks every n starting at zero for each pair of positive real parameters.",
+      "scope_and_credit": "Remark 6 uses ordinary M. The frozen manuscript spells out its domain to avoid extending the question to a regularized function at poles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is one by the zero-index rising factorial and zero factorial conventions. Both series therefore take value one at zero.",
+      "clause": "kummer-series-and-real-value",
+      "conclusion": "The complex series casts the same real coefficients used by the real series. At the real input z.re the target uses the real series value.",
+      "definitions": "Mathlib ascPochhammer evaluates the rising factorial, n.factorial supplies n!, and each tsum implements the infinite sum from n = 0.",
+      "dependencies": "The target uses Mathlib ascending Pochhammer polynomials, factorials, infinite sums and the canonical real-to-complex embedding.",
+      "hypotheses": "The universal target supplies the nonpositive-integer exclusion before evaluating either series, which gives a nonzero denominator in every term.",
+      "nonvacuity": "For an admissible second parameter the ordinary Kummer series converges for every complex argument and defines its real restriction.",
+      "quantifiers": "The coefficient and each sum are indexed by all natural numbers. The definitions take real a and b and use a real or complex argument as appropriate.",
+      "scope_and_credit": "Remark 2(a) names M and shows its first-parameter-one series. The frozen definition records the ordinary two-parameter Kummer series for Remark 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complex binder includes the real axis and zero. At a real argument the comparison is the real value against its own absolute value.",
+      "clause": "global-modulus-inequality",
+      "conclusion": "Equation (2.4) places the complex modulus above the real-axis value. Lean writes the same comparison with the real value on the left of ≤.",
+      "definitions": "The expression z.re gives the real part. The norm on complex numbers gives the modulus of M at the original complex argument.",
+      "dependencies": "The comparison uses the signed real value defined by the real Kummer series and Mathlib’s real-valued norm on ℂ.",
+      "hypotheses": "The conclusion assumes the two positivity conditions and the second-parameter domain. It needs no additional sign condition on the real-axis value.",
+      "nonvacuity": "All complex arguments are tested for each admissible pair. The point z = 0 is included and gives equality of the two sides.",
+      "quantifiers": "The Lean binder ∀ z : ℂ carries the whole-plane requirement of equation (2.4) for every admissible positive parameter pair.",
+      "scope_and_credit": "The paper poses the positive assertion as a question. The separately credited fixed TrureTuring result answers this universal question negatively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ac375acce590158797468b09bf2b9c613a920282acf5a639aafd3ee669add7f",
+  "repository": "lean4human/L4H-20261210-043426-1A74-GGPSKummerGlobalModulusLowerBound",
+  "reviewer_operation": "site-review-1iu_U8awiVUzjdDV2EaPgeQzr_OEvi2gW8d29k6818Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark 6 specifies positive α and β, the Kummer parameter α − β, the bound with the real-axis evaluation and every complex argument. The frozen manuscript makes explicit the ordinary Kummer series and its pole exclusion. The clauses account for those parameters, the domain, the series and the full signed inequality. The subrange reported in the paper and the fixed TrureTuring refutation receive separate credit.",
+  "source_digest": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065",
+  "target_id": "proposition"
+}
