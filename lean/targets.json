@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-043426-1A74-GGPSKummerGlobalModulusLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\alpha,\\beta$ be positive real numbers such that $\\alpha-\\beta\\notin\\{0,-1,-2,\\ldots\\}$.\nDoes Kummer’s confluent hypergeometric function satisfy\n$$\n\\left|M(\\alpha,\\alpha-\\beta,z)\\right|\\ \\ge\\ M(\\alpha,\\alpha-\\beta,\\operatorname{Re}z)\n\\qquad\\text{for every }z\\in\\mathbb{C}\n$$\nfor every such pair $(\\alpha,\\beta)$?",
+          "title": "Garrappa–Gerhold–Popolizio–Simon’s Question on a Global Modulus Lower Bound for Kummer’s Function",
+          "value": "The question asks whether the value of a Kummer function on the real axis bounds its modulus along every vertical line uniformly over the admissible positive parameters."
+        },
+        "zh": {
+          "statement": "设 $\\alpha,\\beta$ 为正实数，且 $\\alpha-\\beta\\notin\\{0,-1,-2,\\ldots\\}$。\n问下列 Kummer 合流超几何函数的不等式是否对每一组这样的 $(\\alpha,\\beta)$ 和每个 $z\\in\\mathbb{C}$ 都成立。\n$$\n\\left|M(\\alpha,\\alpha-\\beta,z)\\right|\\ \\ge\\ M(\\alpha,\\alpha-\\beta,\\operatorname{Re}z).\n$$",
+          "title": "Garrappa、Gerhold、Popolizio 与 Simon 关于 Kummer 合流超几何函数全局模下界的问题",
+          "value": "本题考察在所有允许的正参数下，Kummer 函数在每条竖线上的模能否统一以该竖线与实轴交点处的函数值为下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roberto Garrappa",
+          "Stefan Gerhold",
+          "Marina Popolizio",
+          "Thomas Simon"
+        ],
+        "locator": "arXiv:2410.11852v4, §2, printed p. 6 (PDF p. 6), Remark 6, equation (2.4) and the final sentence. Remark 2(a), p. 3, identifies M.",
+        "path": "README.md",
+        "prior_credit": "Garrappa, Gerhold, Popolizio and Simon report that (2.4) holds globally for α > 1 ≥ β > 0 in Remark 6. The separately cited TrureTuring theorem refutes the unrestricted claim.",
+        "revision": "caa73683c06986a1fe301b92da2503a7d9bb3a9c",
+        "sha256": "d328eef44c4c92fe39e81bac8b91e6f5aa15c4d54050b4e64f8e10007796d065"
+      },
+      "state": "preparing",
+      "target_digest": "353174f1e39cfb4c7d52b1aeab44ae700a27f7bd4f5355bab3315c4e83749df4"
+    }
+  }
 }
